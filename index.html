@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Nilgiris Impact Challenge 2027 — real problems from grassroots organisations in the Nilgiris. Three days to build solutions with the people who live them.">
+  <title>Nilgiris Impact Challenge 2027</title>
+  <style>
+    :root {
+      --ink: #1e3028;
+      --muted: #5e6d64;
+      --green: #315d45;
+      --green-dark: #244533;
+      --cream: #f7f7f1;
+      --paper: #ffffff;
+      --line: #dce3dc;
+      --accent: #d9e7d7;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--green); }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    header {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar {
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { font-weight: 750; letter-spacing: -.03em; color: var(--green-dark); }
+    nav { display: flex; flex-wrap: wrap; gap: 17px; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .91rem; }
+    nav a:hover { color: var(--green-dark); text-decoration: underline; }
+    .hero {
+      padding: 76px 0 66px;
+      background: #eaf0e7;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      font-size: .78rem;
+      font-weight: 750;
+    }
+    h1 {
+      max-width: 780px;
+      margin: 12px 0 14px;
+      font-size: clamp(2.4rem, 6vw, 4.7rem);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+      font-weight: 760;
+    }
+    .hero p { max-width: 690px; color: #43564a; font-size: 1.13rem; margin: 0; }
+    .event-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 30px;
+      margin-top: 30px;
+      color: var(--green-dark);
+      font-weight: 650;
+    }
+    main { padding: 34px 0 70px; }
+    section { padding: 36px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.2; letter-spacing: -.035em; margin: 0 0 14px; }
+    h3 { font-size: 1.18rem; line-height: 1.35; margin: 22px 0 8px; }
+    p { margin: 8px 0 14px; }
+    .intro { max-width: 780px; color: var(--muted); }
+    .small-note { color: var(--muted); font-size: .92rem; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 28px;
+      margin-top: 22px;
+    }
+    .stat {
+      padding: 15px 0;
+      border-top: 1px solid var(--line);
+    }
+    .stat strong { display: block; color: var(--green-dark); font-size: 1.05rem; }
+    .stat span { color: var(--muted); font-size: .92rem; }
+    .category { padding: 18px 0 22px; border-top: 1px solid var(--line); }
+    .category h3 { margin-top: 0; color: var(--green-dark); }
+    .challenge-list { margin: 8px 0 0; padding-left: 21px; }
+    .challenge-list li { padding: 5px 0 9px 3px; }
+    .tag { color: var(--green); font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; }
+    .open-challenges {
+      background: #eef3ec;
+      padding: 18px 22px;
+      border-left: 3px solid var(--green);
+      margin: 22px 0 28px;
+    }
+    .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .plain-list { padding-left: 20px; }
+    .plain-list li { margin: 7px 0; }
+    .timeline { padding-left: 22px; }
+    .timeline li { margin: 12px 0; padding-left: 5px; }
+    details { border-top: 1px solid var(--line); padding: 14px 0; }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary { cursor: pointer; font-weight: 650; }
+    details p { color: var(--muted); margin: 10px 0 0; }
+    .notice { background: #eef3ec; padding: 16px 18px; margin-top: 18px; }
+    footer { background: #203b2d; color: #eaf0e7; padding: 30px 0; }
+    footer p { margin: 4px 0; }
+    footer .muted { color: #c3d1c5; font-size: .9rem; }
+    @media (max-width: 700px) {
+      .topbar { align-items: flex-start; flex-direction: column; padding: 16px 0; gap: 8px; }
+      nav { gap: 9px 15px; }
+      .hero { padding: 54px 0 48px; }
+      .stats, .columns { grid-template-columns: 1fr; }
+      .wrap { width: min(100% - 30px, var(--max)); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div class="brand">NIC 2027</div>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#eligibility">Who can apply</a>
+        <a href="#dates">Key dates</a>
+        <a href="#apply">Application</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Nilgiris Impact Challenge 2027</div>
+      <h1>Innovating for the Hills</h1>
+      <p>Real problems from grassroots organisations in the Nilgiris. Three days to build solutions with the people who live them.</p>
+      <div class="event-facts">
+        <span>24–26 February 2027</span>
+        <span>Teams of 2–5</span>
+        <span>5 challenge categories</span>
+        <span>Venue: To be confirmed</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap">
+    <section id="about">
+      <h2>About NIC</h2>
+      <p class="intro">NIC 2027 is conceived by the Confederation of Indian Industry (CII) with the Nilgiris Economic Dialogue (NED) and the District Administration of the Nilgiris, together with grassroots not-for-profit organisations working in the Nilgiris.</p>
+      <p>It brings the energy of students, researchers and startups to problems that genuinely need solving in one of India’s most ecologically sensitive regions.</p>
+      <h3>Why NIC is different</h3>
+      <p>In the Nilgiris, steep slopes, fragile geology, heavy rain, dispersed settlements, plantation livelihoods and tourism pressure decide whether an idea survives. Many technically sound ideas have failed here, often because the problem was poorly chosen or framed rather than because the solution was weak.</p>
+      <p>NIC therefore starts with validated problems, sets clear boundaries, and only then invites solutions. Some directions, such as fully automated decisions or surveillance-heavy systems, are ruled out on purpose.</p>
+      <h3>Looking back and looking ahead</h3>
+      <p>The first edition, NIC 2026, brought together students and startups from 27 institutions to work on six challenges set by the Nilgiris District Administration, from tourist traffic and invasive plants to waste and tribal products.</p>
+      <p>NIC 2027 brings problems from grassroots organisations working in the Nilgiris every day, grouped into five categories. Understand the ground reality first, respect the hills’ limits, and build something people can actually adopt.</p>
+    </section>
+
+    <section id="evidence">
+      <h2>Why the Nilgiris needs you</h2>
+      <p class="intro">These figures from published research and reporting back the challenges facing the region.</p>
+      <div class="stats">
+        <div class="stat"><strong>Population fell 3.51%</strong><span>Between 2001 and 2011 as people migrated out. Source: Census 2011.</span></div>
+        <div class="stat"><strong>About 5,000 graduates a year</strong><span>With fewer local jobs for educated youth. Source: Deccan Chronicle.</span></div>
+        <div class="stat"><strong>Soil pH: 3.9–5.62</strong><span>Acidic soil can limit nutrients for many crops. Source: Scientific Reports, via DT Next.</span></div>
+        <div class="stat"><strong>Organic manure is a constraint</strong><span>Access to farmyard manure is a stated constraint for vegetable growers. Source: ICAR Indian Horticulture, 2025.</span></div>
+        <div class="stat"><strong>283 mm of monsoon rain in 2026</strong><span>Against 874 mm normal; about 36,000 small growers affected. Source: DT Next.</span></div>
+        <div class="stat"><strong>₹25+/kg to grow tea</strong><span>Growers are paid ₹12–15/kg for green leaf. Source: DT Next.</span></div>
+        <div class="stat"><strong>Limited basic health access</strong><span>The Nilgiris has Tamil Nadu’s highest Adivasi population density, yet little access to basic health services. Source: Scroll.</span></div>
+        <div class="stat"><strong>15.9% psychiatric morbidity</strong><span>Among tribal adolescents in a 3-state study including the Nilgiris, versus 7.3% nationally. Source: Indian Journal of Psychological Medicine, 2024.</span></div>
+        <div class="stat"><strong>Traditional crafts under pressure</strong><span>Toda embroidery is widely copied despite its GI tag; artisan numbers are falling. Source: PARI.</span></div>
+        <div class="stat"><strong>About 340 sq km of grassland lost</strong><span>Invasive trees took over 66% of original grassland between 1973 and 2017. Source: Down To Earth / ATREE study.</span></div>
+        <div class="stat"><strong>About 80% of Coonoor’s plastic waste</strong><span>Is low-value and hard to recycle. Source: Covai Post.</span></div>
+      </div>
+    </section>
+
+    <section id="challenges">
+      <h2>The challenges</h2>
+      <p class="intro">NIC 2027 has five categories. Each challenge is labelled as a Partner statement if a Nilgiris organisation raised it directly, or a Validated area if it comes from a partner’s documented work and published evidence. Teams choose one challenge.</p>
+
+      <div class="open-challenges">
+        <h3 style="margin-top:0">Open under every category</h3>
+        <p><span class="tag">Partner statement · Nakubetta Foundation, Keystone Foundation</span><br><strong>Youth migration and employability.</strong> Young people, especially Adivasi youth, leave the hills because there is little skilled or unskilled work. Build solutions that create local jobs, skills or income in your category.</p>
+        <p><span class="tag">Partner statement · Keystone Foundation</span><br><strong>Support for local enterprises.</strong> People who want to start or grow an enterprise have no one to guide them on finance, schemes, compliance or markets. Build the support system they lack.</p>
+      </div>
+
+      <div class="category">
+        <h3>1. Food processing &amp; farm value</h3>
+        <ul class="challenge-list">
+          <li><span class="tag">Partner statement · Nakubetta Foundation</span><br><strong>Organic manure for hill vegetable farming.</strong> Farmers need organic manure that is affordable, consistent and suited to carrot, potato, cabbage and beans on acidic hill soils. Local inputs such as market waste and compost are a lead worth testing.</li>
+          <li><span class="tag">Partner statement · Nakubetta Foundation</span><br><strong>Better prices for Nilgiri tea.</strong> Small growers are paid less for green leaf than it costs to grow. Build value addition, traceability or direct market models that small growers can run together.</li>
+          <li><span class="tag">Validated area · Aadhimalai FPO, Keystone Foundation</span><br><strong>Scaling a tribal producer company.</strong> Processing, quality, compliance and market reach for honey, coffee, pepper, millets and other forest produce from a community-owned company.</li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <h3>2. Arts, crafts &amp; heritage</h3>
+        <ul class="challenge-list">
+          <li><span class="tag">Partner statement · Keystone Foundation</span><br><strong>Alcohol use among school-going children.</strong> Prevention, early support and safe spaces built with schools, parents and elders, using community culture, arts and sport. Child safety and consent come first.</li>
+          <li><span class="tag">Validated area · Toda artisans</span><br><strong>Fair income for Toda embroidery.</strong> Authenticity, pricing and market access so the GI-tagged craft pays the women who make it.</li>
+          <li><span class="tag">Validated area · Lantana craft makers (to confirm)</span><br><strong>Livelihoods from invasive plants.</strong> Turn cleared lantana and other invasives into products that pay.</li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <h3>3. Eco-tourism</h3>
+        <ul class="challenge-list">
+          <li><span class="tag">Partner statement · Nakubetta Foundation, Keystone Foundation</span><br><strong>Hospital access and accountability.</strong> Families in remote hamlets struggle to reach care in time and to hold services to account. Build tools for getting to care (transport, referrals, information) and for feedback and grievances, along the same roads that carry visitors.</li>
+          <li><span class="tag">Validated area · Trek Tamil Nadu</span><br><strong>Community benefit from trekking.</strong> Most Trek Tamil Nadu guides are from indigenous communities. Improve guide livelihoods, benefit-sharing and visitor management on trails.</li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <h3>4. Forestation &amp; biodiversity</h3>
+        <ul class="challenge-list">
+          <li><span class="tag">Validated area · Upstream Ecology, Gurukula Botanical Sanctuary</span><br><strong>Scaling shola-grassland restoration.</strong> Grow native grasses and shola species at scale, remove invasives, and track survival.</li>
+          <li><span class="tag">Validated area · MSSRF</span><br><strong>Saving traditional crops and seeds.</strong> Conserve farmers’ varieties and link them to nutrition and markets.</li>
+          <li><span class="tag">Validated area · Youth Conservation Action Network</span><br><strong>Young people in conservation.</strong> Ways for students and youth to take part in monitoring and restoration.</li>
+        </ul>
+      </div>
+
+      <div class="category">
+        <h3>5. Circular waste &amp; clean energy</h3>
+        <ul class="challenge-list">
+          <li><span class="tag">Validated area · Clean Coonoor</span><br><strong>Low-value plastic and sewage.</strong> Most plastic waste in Coonoor is low-value and hard to recycle, and untreated sewage reaches the Coonoor river. Build collection, recovery or treatment that works in a hill town.</li>
+          <li><span class="tag">Validated area · Clean Coonoor, linked to the organic manure challenge</span><br><strong>Compost from waste to farms.</strong> Turn town and market wet waste into manure farmers trust and buy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="eligibility">
+      <h2>Who can apply</h2>
+      <p class="intro">NIC 2027 runs two tracks. Teams must have 2 to 5 members and apply to one challenge.</p>
+      <div class="columns">
+        <div>
+          <h3>Student &amp; research track</h3>
+          <p>Undergraduate and postgraduate students, PhD scholars and research teams from any recognised institution in India. Mixed-institution teams are welcome. A faculty mentor is encouraged.</p>
+        </div>
+        <div>
+          <h3>Startup track</h3>
+          <p>Early-stage ventures registered in India whose product or prototype maps to a challenge. Startups that apply only with a generic pitch, not tied to a challenge, will not be considered.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dates">
+      <h2>Key dates</h2>
+      <p class="intro">Applications are open for just over three weeks. Shortlisted teams hear back within five days of the deadline.</p>
+      <ol class="timeline">
+        <li><strong>8 December 2026</strong> — Applications open.</li>
+        <li><strong>31 December 2026, 11:59 pm IST</strong> — Applications close.</li>
+        <li><strong>5 January 2027</strong> — Shortlisted teams informed and asked to confirm participation.</li>
+        <li><strong>January–February 2027</strong> — Startups pitch to the partner organisation that owns their challenge; student teams get problem briefings and mentor time (proposed).</li>
+        <li><strong>24–26 February 2027</strong> — NIC 2027: problem immersion, guided build, jury review and final presentations.</li>
+      </ol>
+    </section>
+
+    <section id="benefits">
+      <h2>What teams get</h2>
+      <ul class="plain-list">
+        <li><strong>The real problem, from the people who own it:</strong> briefings with the partner organisation behind your challenge.</li>
+        <li><strong>Mentors:</strong> domain experts and technical mentors through the event.</li>
+        <li><strong>A path to adoption:</strong> strong solutions are reviewed by partners and the jury for a pilot, not just a prize.</li>
+        <li><strong>A stage:</strong> final presentations before a jury of domain experts and ecosystem stakeholders.</li>
+      </ul>
+      <p class="small-note">Prizes, travel support and whether field visits to the Nilgiris are included are yet to be confirmed.</p>
+    </section>
+
+    <section id="judging">
+      <h2>How applications and solutions are judged</h2>
+      <p>The same criteria apply to students and startups:</p>
+      <ul class="plain-list">
+        <li><strong>Relevance:</strong> how well you understand the partner’s problem and its ground reality.</li>
+        <li><strong>Approach:</strong> clarity and feasibility of the solution in hill terrain and local institutions.</li>
+        <li><strong>Value and impact:</strong> benefit to livelihoods, ecology or community, and return on effort.</li>
+        <li><strong>Team capability:</strong> whether your team can build and sustain it.</li>
+      </ul>
+      <p>Solutions that ignore the hills’ limits, or rely on surveillance or fully automated decisions where people’s judgement should stay in charge, will score low.</p>
+    </section>
+
+    <section id="apply">
+      <h2>What to submit</h2>
+      <p class="intro">Prepare the following information for your application. The application link and submission process have not been provided in the source document.</p>
+      <h3>Team details</h3>
+      <p>Team name, track, institution or company, city, team size, members and an optional mentor. Startups should also provide their year of registration, DPIIT number (if any) and product stage.</p>
+      <h3>Lead contact</h3>
+      <p>Name, email and mobile number.</p>
+      <h3>Challenge and proposal</h3>
+      <ul class="plain-list">
+        <li>Category and challenge you are taking up.</li>
+        <li><strong>Problem in your words (50–300 words):</strong> who is affected, how often, and what they do today.</li>
+        <li><strong>Proposed solution (80–400 words):</strong> what you will build and why it fits the Nilgiris.</li>
+        <li><strong>Limits and risks (up to 150 words):</strong> what your solution will not do, and what could go wrong.</li>
+        <li><strong>Current stage:</strong> idea, prototype, or piloted with users, plus an optional link to a deck, video or prototype.</li>
+        <li><strong>Availability:</strong> whether your team can attend on 24–26 February 2027.</li>
+        <li><strong>Consent:</strong> confirmation that your information is accurate and that you will work respectfully with partner organisations and communities, including on consent and data.</li>
+      </ul>
+      <div class="notice"><strong>Application link:</strong> To be announced.<br><strong>Application fee:</strong> There is no fee to apply.</div>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Can one team apply to more than one challenge?</summary><p>No. Each team picks one challenge, and a person can be on only one team.</p></details>
+      <details><summary>Do we need to be from the Nilgiris?</summary><p>No. Teams from anywhere in India can apply.</p></details>
+      <details><summary>Can students from different colleges form one team?</summary><p>Yes. Mixed-institution teams are welcome.</p></details>
+      <details><summary>Can a startup include students?</summary><p>Yes. Apply on the startup track and list the students as members.</p></details>
+      <details><summary>Is there a fee?</summary><p>No, applying is free.</p></details>
+      <details><summary>Who owns what we build?</summary><p>Your team keeps its intellectual property. Terms for pilots with partner organisations are shared with shortlisted teams. Further details are to be confirmed.</p></details>
+      <details><summary>Why does NIC rule out some solutions?</summary><p>In the hills, a bad intervention is hard to undo, so fully automated decisions and surveillance-heavy systems are out of scope.</p></details>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email, phone and organising team details: To be confirmed.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><strong>Nilgiris Impact Challenge 2027</strong></p>
+      <p>Innovating for the Hills</p>
+      <p class="muted">24–26 February 2027 · Venue to be confirmed</p>
+    </div>
+  </footer>
+  <script>
+    // Small enhancement: close other FAQ answers when one is opened.
+    document.querySelectorAll('#faq details').forEach((item) => {
+      item.addEventListener('toggle', () => {
+        if (item.open) {
+          document.querySelectorAll('#faq details').forEach((other) => {
+            if (other !== item) other.open = false;
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
