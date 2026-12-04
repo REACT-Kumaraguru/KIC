@@ -227,6 +227,8 @@ button.btn:disabled { background: var(--line); color: var(--ink-2); cursor: not-
 .form-head { padding-bottom: 20px; border-bottom: 1px solid var(--line); }
 .form-head h3 { font-size: 1.6rem; color: var(--forest); }
 .form-head p { margin: 0; color: var(--ink-2); }
+.form-notice { margin: 16px 0 0 !important; padding: 14px 18px; border-radius: 10px; background: var(--amber-bg); color: #6b4a0e !important; font-weight: 600; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .apply-form fieldset { border: 0; margin: 0; padding: 28px 0 8px; border-bottom: 1px solid var(--line); min-width: 0; }
 .apply-form legend { float: left; width: 100%; padding: 0; margin-bottom: 14px; font-family: var(--display); font-weight: 700; font-size: 1.3rem; color: var(--forest); }
 .apply-form legend + * { clear: both; }

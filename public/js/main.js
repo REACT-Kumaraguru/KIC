@@ -171,25 +171,84 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
-  if (new Date() > DEADLINE) {
-    statusEl.className = "form-status error";
-    statusEl.textContent = "Submissions closed on 15 December 2026.";
-    return;
-  }
+  const v = (name) => (form.elements[name]?.value || "").trim();
+  const payload = {
+    team: v("team"),
+    category: v("category"),
+    org: v("org"),
+    city: v("city"),
+    members: [...membersEl.children].map((row) => ({
+      name: row.querySelector("[name=member_name]").value.trim(),
+      email: row.querySelector("[name=member_email]").value.trim(),
+    })),
+    lead: v("lead"),
+    email: v("email"),
+    phone: v("phone"),
+    area: v("area"),
+    problem: v("problem"),
+    solution: v("solution"),
+    stage: form.querySelector("[name=stage]:checked")?.value || "",
+    ppt: v("ppt"),
+    video: v("video"),
+    attend: form.elements.attend.checked,
+    consent: form.elements.consent.checked,
+    website: v("website"),
+  };
 
   const button = form.querySelector("button[type=submit]");
   button.disabled = true;
   button.textContent = "Submitting…";
 
-  // TODO: send the entry to your backend, for example:
-  // await fetch("https://formspree.io/f/XXXX", { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
-
-  document.getElementById("success-team").textContent = form.team.value.trim();
-  form.hidden = true;
-  const done = document.getElementById("form-success");
-  done.hidden = false;
-  done.querySelector("h3").focus();
+  try {
+    const res = await fetch("/api/applications", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      showServerErrors(data.fields || {});
+      throw new Error(data.error || "Submission failed. Please try again.");
+    }
+    document.getElementById("success-team").textContent = data.team || payload.team;
+    document.getElementById("success-ref").textContent = data.ref;
+    form.hidden = true;
+    const done = document.getElementById("form-success");
+    done.hidden = false;
+    done.querySelector("h3").focus();
+  } catch (err) {
+    statusEl.className = "form-status error";
+    statusEl.textContent = err.message === "Failed to fetch" ? "Could not reach the server. Check your connection and try again." : err.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Submit entry";
+  }
 });
+
+// Shows field errors returned by the server next to the right inputs
+function showServerErrors(fields) {
+  Object.entries(fields).forEach(([key, msg]) => {
+    let input;
+    const m = key.match(/^member-(\d+)$/);
+    if (m) input = membersEl.children[Number(m[1])]?.querySelector("[name=member_name]");
+    else input = form.querySelector(`[name="${key}"]`);
+    if (!input) return;
+    input.setAttribute("aria-invalid", "true");
+    errorFor(input).textContent = msg;
+  });
+}
+
+// Open or close the form according to the server's submission window
+fetch("/api/form-config")
+  .then((r) => (r.ok ? r.json() : null))
+  .then((cfg) => {
+    if (!cfg || cfg.open) return;
+    const notice = document.getElementById("form-notice");
+    notice.textContent = cfg.message;
+    notice.hidden = false;
+    form.querySelectorAll("input, select, textarea, button").forEach((el) => (el.disabled = true));
+  })
+  .catch(() => {});
 
 // ---------- Reveal on scroll ----------
 const revealEls = document.querySelectorAll(".note, .card, .timeline li, .criteria li, .submit-item, .faq details");

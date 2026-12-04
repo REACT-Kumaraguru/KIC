@@ -288,6 +288,12 @@
             <div class="form-head">
               <h3>Submission form</h3>
               <p>All fields are required unless marked optional. One submission per team.</p>
+              <p class="form-notice" id="form-notice" hidden></p>
+            </div>
+
+            <div class="hp" aria-hidden="true">
+              <label for="website">Leave this empty</label>
+              <input id="website" name="website" tabindex="-1" autocomplete="off">
             </div>
 
             <fieldset>
@@ -298,10 +304,10 @@
                   <label for="category">Category</label>
                   <select id="category" name="category" required>
                     <option value="">Choose a category</option>
-                    <option>School (Classes 8–12)</option>
-                    <option>College (UG / PG)</option>
-                    <option>Research (PhD / Academician)</option>
-                    <option>Startup &amp; Industry</option>
+                    <option value="school">School (Classes 8–12)</option>
+                    <option value="college">College (UG / PG)</option>
+                    <option value="research">Research (PhD / Academician)</option>
+                    <option value="startup">Startup &amp; Industry</option>
                   </select>
                   <p class="error"></p>
                 </div>
@@ -333,15 +339,15 @@
                   <label for="area">Problem area</label>
                   <select id="area" name="area" required>
                     <option value="">Choose a problem area</option>
-                    <option>Segregation at source</option>
-                    <option>Collection &amp; logistics</option>
-                    <option>Organic &amp; food waste</option>
-                    <option>Plastics &amp; recycling</option>
-                    <option>E-waste &amp; hazardous waste</option>
-                    <option>Construction &amp; demolition</option>
-                    <option>Industrial &amp; textile waste</option>
-                    <option>Landfills &amp; water bodies</option>
-                    <option>Other</option>
+                    <option value="segregation">Segregation at source</option>
+                    <option value="collection">Collection &amp; logistics</option>
+                    <option value="organic">Organic &amp; food waste</option>
+                    <option value="plastics">Plastics &amp; recycling</option>
+                    <option value="ewaste">E-waste &amp; hazardous waste</option>
+                    <option value="construction">Construction &amp; demolition</option>
+                    <option value="industrial">Industrial &amp; textile waste</option>
+                    <option value="landfills">Landfills &amp; water bodies</option>
+                    <option value="other">Other</option>
                   </select>
                   <p class="error"></p>
                 </div>
@@ -384,7 +390,8 @@
 
           <div class="form-success" id="form-success" hidden>
             <h3 tabindex="-1">Submission received</h3>
-            <p>Thank you, <strong id="success-team"></strong>. Shortlisted teams will be invited by 20 December 2026.</p>
+            <p>Thank you, <strong id="success-team"></strong>. Your reference number is <strong id="success-ref"></strong>. Please keep it for any message to us.</p>
+            <p>Shortlisted teams will be invited by 20 December 2026.</p>
             <p>You can send updates to your entry until 1 January 2027.</p>
           </div>
         </div>
